@@ -54,3 +54,61 @@ g++ src/main.cpp -o src/sistemaproyecto.exe
 ## 8. Control de versiones
 
 Versión del documento: v1.0.0 (baseline). Código y capturas en la rama `modelado-datos-struct`.
+
+## 9. Control de versiones y changelog
+
+| Versión | Fecha | Cambio principal |
+|---|---|---|
+| v1.0.0 | 2026-11-18 | Versión baseline: struct, cargarDatos, impresión de dirección y manual. |
+
+La carpeta de trabajo se versionó en la rama `modelado-datos-struct`; el repositorio actual conserva ese historial en `main`.
+
+## 10. Arquitectura del sistema y entorno de desarrollo
+
+- **Lenguaje:** C++11 o superior.
+- **Compilador:** GCC (g++) verificado con `g++ --version`; las versiones MinGW-w64 / MSYS2 son compatibles.
+- **IDE / editor:** Visual Studio Code con la extensión C/C++, o Visual Studio Community.
+- **Terminal:** PowerShell en Windows 10/11 (también funciona en cmd o bash).
+- **Arquitectura:** una sola unidad de compilación (`src/main.cpp`) con el `struct`, la función `cargarDatos(EntidadProyecto* ptr)` y `main()`.
+
+Árbol de directorios:
+
+```
+modelado-datos-struct/
+├── .gitignore
+├── LICENSE
+├── README.md
+├── capturas/
+├── docs/
+│   ├── InformeEEST1_LPR2026_ACT05_G03_v1.0.0.pdf
+│   └── manuales/
+│       ├── manual_programador_v1.0.0.md
+│       └── manual_programador_v1.0.0.pdf
+└── src/
+    └── main.cpp
+```
+
+## 11. Descripción línea por línea de cargarDatos
+
+**Propósito:** cargar los tres campos de la entidad desde teclado, escribiendo directamente en la estructura original.
+
+**Firma:** `void cargarDatos(EntidadProyecto* ptr)`
+
+| Parte del código | Mecánica |
+|---|---|
+| `cout << "ID: "; cin >> ptr->id;` | Lee el entero y lo guarda en el campo `id` del struct apuntado. |
+| `cin.ignore(...)` | Descarta el salto de línea que quedó en el buffer después de `cin >>`, para que `getline` no lea una línea vacía. |
+| `cout << "Nombre: "; cin.getline(ptr->nombre, 50);` | Lee hasta 49 caracteres incluyendo espacios y los guarda en el array `nombre`. |
+| `cout << "Métrica: "; cin >> ptr->metrica;` | Lee el valor float y lo guarda en `metrica`. |
+
+## 12. Diagnóstico de errores frecuentes
+
+1. **`g++ no se reconoce como comando`:** el compilador no está en el `PATH`. Instalar MinGW-w64/MSYS2 y agregar la carpeta `bin` (por ejemplo `C:\msys64\mingw64\bin`) a la variable de entorno `PATH`, luego reiniciar la terminal.
+2. **Error de llave faltante (`expected '}'`):** revisar el cierre del `struct` y de cada función; cada `{` debe tener su `}` antes de la siguiente declaración.
+3. **`getline` se saltea el nombre:** significa que no se llamó a `cin.ignore()` después de `cin >> ptr->id`; el `\n` pendiente se consume como línea vacía.
+
+## 13. Referencias
+
+- Kernighan, B. W. & Ritchie, D. M. (1988). *The C Programming Language* (2.ª ed.). Prentice Hall.
+- Stroustrup, B. (2013). *The C++ Programming Language* (4.ª ed.). Addison-Wesley.
+- cplusplus.com. *Pointers and structures*. https://cplusplus.com/doc/tutorial/structures/
